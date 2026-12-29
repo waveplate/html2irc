@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "html2irc"
+version = "0.1.0"
+description = "Render HTML and CSS as IRC-formatted text"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "cssselect2>=0.7",
+    "html5lib>=1.1",
+    "rich>=14.1",
+    "tinycss2>=1.2",
+]
+
+[project.optional-dependencies]
+irc = ["rich @ git+https://github.com/waveplate/rirch.git@d7afb4b1151ae270c61ee50a94ff59b661878621"]
+images = ["img2irc>=2.0.0a0", "Pillow"]
+svg = ["CairoSVG>=2.7", "img2irc>=2.0.0a0", "Pillow"]
+
+[project.scripts]
+html2irc = "html2irc:_main"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/html2irc"]
